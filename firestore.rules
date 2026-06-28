@@ -1,0 +1,87 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // --- Helper Functions ----------------------------------------------------
+
+    // Returns true if the request comes from a signed-in user.
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Returns true if the signed-in user owns the document (by uid).
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Returns true if the signed-in user has the isAdmin flag set in their
+    // Firestore user profile. Reads are fetched at request time via get().
+    function isAdmin() {
+      return isSignedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+
+    // --- movies -------------------------------------------------------------
+    // Anyone (even unauthenticated) can read movies.
+    // Only admins can create, update, or delete movies.
+    match /movies/{movieId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // --- users ---------------------------------------------------------------
+    // A user may read and update their own profile.
+    // Admins may read any user profile.
+    // New user documents may only be created for the auth uid that matches
+    // (prevents one user from hijacking another uid).
+    // Only admins may delete user documents.
+    match /users/{userId} {
+      allow read:   if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId)
+                    && request.resource.data.keys().hasAll(['username', 'email'])
+                    && request.resource.data.isAdmin == false; // no self-promotion
+      allow update: if (isOwner(userId)
+                        // owners may not change isAdmin themselves
+                        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['isAdmin']))
+                    || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // --- watchlist -----------------------------------------------------------
+    // Each document is keyed by the owning user's uid.
+    // Only the owner (or an admin) may read or write their watchlist.
+    match /watchlist/{userId} {
+      allow read, write: if isOwner(userId) || isAdmin();
+
+      // Sub-collection of individual watchlist items
+      match /items/{movieId} {
+        allow read, write: if isOwner(userId) || isAdmin();
+      }
+    }
+
+    // --- favorites -----------------------------------------------------------
+    match /favorites/{userId} {
+      allow read, write: if isOwner(userId) || isAdmin();
+
+      match /items/{movieId} {
+        allow read, write: if isOwner(userId) || isAdmin();
+      }
+    }
+
+    // --- recently_viewed -----------------------------------------------------
+    // Users may only read/write their own recently-viewed history.
+    match /recently_viewed/{userId} {
+      allow read, write: if isOwner(userId) || isAdmin();
+
+      match /items/{movieId} {
+        allow read, write: if isOwner(userId) || isAdmin();
+      }
+    }
+
+    // --- Catch-all: deny everything else ------------------------------------
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "IMDb Movie Recommendation System",
+  "description": "An AI-powered full-stack movie recommendation platform featuring TF-IDF content-based filtering, advanced search, personal dashboards, and visual analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

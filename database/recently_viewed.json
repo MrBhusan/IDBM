@@ -1,0 +1,27 @@
+[
+  {
+    "user_id": "u_admin",
+    "movie_id": "m_76",
+    "viewed_at": 1782631441389
+  },
+  {
+    "user_id": "u_admin",
+    "movie_id": "m12",
+    "viewed_at": 1782631442373
+  },
+  {
+    "user_id": "u_admin",
+    "movie_id": "m_72",
+    "viewed_at": 1782631443509
+  },
+  {
+    "user_id": "u_admin",
+    "movie_id": "m_71",
+    "viewed_at": 1782631449851
+  },
+  {
+    "user_id": "u_admin",
+    "movie_id": "m_73",
+    "viewed_at": 1782631465539
+  }
+]

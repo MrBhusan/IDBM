@@ -1,0 +1,23 @@
+[
+  {
+    "id": "u_admin",
+    "username": "admin",
+    "email": "admin@imdb.com",
+    "passwordHash": "b5d3158bfe5cbb8583475a2a388c0228:930ba9fddc6333ce4c011bcccc6eca8a3bfc5e994584e22174cf2d45a179491487eb9f2583b36f58fc095be41b0da311f9bc7cdc330e76c6abff99bf1462bf86",
+    "isAdmin": true
+  },
+  {
+    "id": "TO2s4Pzb7yQBdv3y4XMTwBiiFeB3",
+    "username": "beheraom46",
+    "email": "beheraom46@gmail.com",
+    "passwordHash": "firebase_authenticated",
+    "isAdmin": false
+  },
+  {
+    "id": "iv1ZWmMmXXWXtvDfXFI12Zz2EHu2",
+    "username": "mrbhusan2000",
+    "email": "mrbhusan2000@gmail.com",
+    "passwordHash": "firebase_authenticated",
+    "isAdmin": false
+  }
+]
